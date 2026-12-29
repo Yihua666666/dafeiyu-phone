@@ -10,7 +10,7 @@
 - 用一个原生 Android APK 当聊天窗口
 - 不需要电脑常开，不需要 root
 
-[![Version](https://img.shields.io/badge/version-2.0.0-FB7299)](RELEASE_NOTES.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-FB7299)](RELEASE_NOTES.md)
 [![Memory](https://img.shields.io/badge/Memory-Local%20File%20System-2F6BFF)](autox/agent.js)
 [![Android](https://img.shields.io/badge/Android-8%2B-3DDC84)](https://www.android.com/)
 [![DSH World](https://img.shields.io/badge/DSH%20World-chenkezhen480%2Fdsh--world-6f42c1)](https://github.com/chenkezhen480/dsh-world)
@@ -19,8 +19,20 @@
 
 > 项目作者写给你的一封信：[给所有想把她带回家的人](LETTER.md)
 
+> 关于关系：`Yihua666666` 提供闲置手机并发起项目，AI 助手在委托下完成开发；信里的“母亲”是开发者的视角，手机的主人是把手机交出来的那个人。
+
 ![93 张立绘画廊](docs/images/gallery.png)
 
+
+
+## 2.1.0 更新：DeepSeek TTS / OCR 与稳定性修复
+
+- DafeiyuEye 新增 `DeepSeek TTS` 选项，复用现有 API Key，支持 `stella` / `tide`
+- Agent 新增 `/ocr deepseek`、`/ocr local`，可切换 DeepSeek OCR / 本地 PaddleOCR
+- DeepSeek / 第三方 TTS 请求失败时，真正回退系统 TTS
+- 修复 DeepSeek OCR 的 `/v1/` URL 拼接问题
+- 修复 OCR 异常时连接未释放的问题
+- TTS voice 输入框明确提示 DeepSeek 的声线名称
 
 ## 2.0.0 新增：眼睛、耳朵、嘴和任务队列
 

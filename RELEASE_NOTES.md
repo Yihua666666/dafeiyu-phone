@@ -1,6 +1,6 @@
-# dafeiyu-phone 2.0.0
+# dafeiyu-phone 2.1.0
 
-> 2.0 的完整版本：眼睛、耳朵、嘴、隐私边界、任务队列，加上可插拔的第三方 TTS 接口。
+> 2.1：新增 DeepSeek TTS / OCR 选项，并修复第三方 TTS 失败不回退、DeepSeek OCR URL 拼接和连接释放问题。
 
 发布日期：2026-11-06
 
