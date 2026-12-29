@@ -9,11 +9,11 @@ public final class TtsFactory {
     public static TtsProvider create(Context ctx, EyeConfig cfg) {
         String mode = cfg == null ? "system" : cfg.ttsMode;
         if ("deepseek".equalsIgnoreCase(mode) && cfg.hasVision()) {
-            return new DeepSeekTtsProvider(ctx, cfg);
+            return new DeepSeekTtsProvider(ctx, cfg, new Speaker(ctx));
         }
         if ("http".equalsIgnoreCase(mode) &&
                 cfg != null && cfg.ttsUrl != null && !cfg.ttsUrl.trim().isEmpty()) {
-            return new HttpTtsProvider(ctx, cfg.ttsUrl, cfg.ttsKey, cfg.ttsVoice, cfg.ttsStyle);
+            return new HttpTtsProvider(ctx, cfg.ttsUrl, cfg.ttsKey, cfg.ttsVoice, cfg.ttsStyle, new Speaker(ctx));
         }
         return new Speaker(ctx);
     }

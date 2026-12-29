@@ -93,6 +93,14 @@
 - DeepSeek OCR 走 `/v1/tools/ocr`，失败自动回退 PaddleOCR
 - 坐标补节点仍用本地 PaddleOCR
 
+### 9. Bugfix
+
+- 第三方 HTTP / DeepSeek TTS 失败时，真正回退到系统 TTS（之前只写日志，用户听不到声音）
+- DeepSeek TTS 失败/超时也会回退，不再静默
+- DeepSeek OCR 的 Base URL 以 `/v1/` 结尾时不再拼出双斜杠
+- DeepSeek OCR 的 HTTP 连接变量提前初始化，异常时不会留下未释放连接
+- TTS voice 输入框补充说明：DeepSeek 使用 `stella` / `tide`
+
 ## 已知限制
 
 - ASR 模型约 82MB，APK 约 94MB；首次使用需复制模型

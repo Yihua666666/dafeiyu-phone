@@ -375,6 +375,7 @@ function ocrMode() {
 function deepSeekOcrImage(img) {
     if (!apiKey) return [];
     var path = "/sdcard/PhoneAgent/ds_ocr.jpg";
+    var conn = null;
     try {
         images.save(img, path, "jpg", 90);
         if (!files.exists(path)) return [];
@@ -388,8 +389,8 @@ function deepSeekOcrImage(img) {
             "Content-Type: image/jpeg\r\n\r\n";
         var tail = "\r\n--" + boundary + "--\r\n";
         var base = String(baseUrl || "https://api.deepseek.com").replace(/\/+$/, "");
-        var url = base + (base.indexOf("/v1") >= 0 ? "/tools/ocr" : "/v1/tools/ocr");
-        var conn = new java.net.URL(url).openConnection();
+        var url = base + (base.slice(-3) === "/v1" ? "/tools/ocr" : "/v1/tools/ocr");
+        conn = new java.net.URL(url).openConnection();
         conn.setRequestMethod("POST");
         conn.setDoOutput(true);
         conn.setConnectTimeout(15000);

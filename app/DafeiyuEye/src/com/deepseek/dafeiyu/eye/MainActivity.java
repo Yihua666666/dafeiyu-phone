@@ -121,7 +121,7 @@ public class MainActivity extends Activity implements TextureView.SurfaceTexture
 
         ttsUrl = field(root, "第三方 TTS 地址（仅 HTTP 模式使用）", "", false);
         ttsKey = field(root, "TTS API Key（可留空）", "", true);
-        ttsVoice = field(root, "TTS voice", "feiyu", false);
+        ttsVoice = field(root, "TTS voice（DeepSeek: stella / tide）", "feiyu", false);
         ttsStyle = field(root, "TTS style（cute / gentle）", "cute", false);
 
         Button save = new Button(this);

@@ -48,13 +48,20 @@ public class HttpTtsProvider implements TtsProvider {
     private final AtomicInteger epoch = new AtomicInteger();
     private volatile MediaPlayer player;
     private volatile boolean stopped;
+    private final TtsProvider fallback;
 
     public HttpTtsProvider(Context ctx, String endpoint, String key, String voice, String style) {
+        this(ctx, endpoint, key, voice, style, null);
+    }
+
+    public HttpTtsProvider(Context ctx, String endpoint, String key, String voice, String style,
+                           TtsProvider fallback) {
         this.ctx = ctx.getApplicationContext();
         this.endpoint = endpoint == null ? "" : endpoint.trim();
         this.key = key == null ? "" : key.trim();
         this.voice = voice == null || voice.trim().isEmpty() ? "feiyu" : voice.trim();
         this.style = style == null || style.trim().isEmpty() ? "cute" : style.trim();
+        this.fallback = fallback;
     }
 
     @Override
@@ -67,10 +74,14 @@ public class HttpTtsProvider implements TtsProvider {
             if (stopped || myEpoch != epoch.get()) return;
             try {
                 byte[] audio = request(t);
-                if (audio == null || audio.length == 0 || stopped || myEpoch != epoch.get()) return;
+                if (audio == null || audio.length == 0 || stopped || myEpoch != epoch.get()) {
+                    if (!stopped && myEpoch == epoch.get() && fallback != null) fallback.speak(t);
+                    return;
+                }
                 play(audio);
             } catch (Throwable e) {
                 Log.w("DafeiyuEye", "HTTP TTS failed", e);
+                if (!stopped && myEpoch == epoch.get() && fallback != null) fallback.speak(t);
             }
         });
     }
@@ -189,6 +200,7 @@ public class HttpTtsProvider implements TtsProvider {
         if (p != null) {
             try { p.stop(); } catch (Throwable ignored) { }
         }
+        if (fallback != null) fallback.stop();
     }
 
     @Override
@@ -196,5 +208,6 @@ public class HttpTtsProvider implements TtsProvider {
         stopped = true;
         stop();
         worker.shutdownNow();
+        if (fallback != null) fallback.shutdown();
     }
 }

@@ -15,7 +15,11 @@ public class DeepSeekTtsProvider extends HttpTtsProvider {
     private final String voiceId;
 
     public DeepSeekTtsProvider(Context ctx, EyeConfig cfg) {
-        super(ctx, ttsUrl(cfg), cfg == null ? "" : cfg.apiKey, "", "");
+        this(ctx, cfg, null);
+    }
+
+    public DeepSeekTtsProvider(Context ctx, EyeConfig cfg, TtsProvider fallback) {
+        super(ctx, ttsUrl(cfg), cfg == null ? "" : cfg.apiKey, "", "", fallback);
         this.voiceId = cfg == null || cfg.ttsVoice == null || cfg.ttsVoice.trim().isEmpty()
                 ? "stella" : cfg.ttsVoice.trim();
     }
